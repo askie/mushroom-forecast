@@ -1,0 +1,85 @@
+openapi: 3.1.0
+info:
+  title: Mushroom Forecast Public Web API
+  version: 1.0.0
+  description: >
+    Public read-only endpoints for Mushroom Forecast web pages, sitemaps, and
+    llms.txt overview. Designed for Custom GPTs Actions and cloud AI agents.
+    Note: Mobile APP LAN/VPN control is local-only and intentionally excluded
+    from this public OpenAPI specification.
+servers:
+  - url: https://mushroom-forecast.com
+    description: Global site (US, EU, and international markets)
+  - url: https://mogu.dhf.pub
+    description: China site
+paths:
+  /llms.txt:
+    get:
+      operationId: getSiteOverview
+      summary: Get Mushroom Forecast site overview for LLMs
+      description: >
+        Returns the plain-text llms.txt overview describing available countries,
+        forecast page structure, and data notes.
+      responses:
+        "200":
+          description: Plain-text site overview
+          content:
+            text/plain:
+              schema:
+                type: string
+  /sitemap.xml:
+    get:
+      operationId: getGlobalSitemap
+      summary: Get global sitemap XML
+      description: >
+        Returns the XML sitemap listing public country, state/province, and city
+        mushroom forecast page URLs.
+      responses:
+        "200":
+          description: Sitemap XML document
+          content:
+            application/xml:
+              schema:
+                type: string
+  /eu/sitemap.xml:
+    get:
+      operationId: getEuropeSitemap
+      summary: Get Europe sitemap XML
+      description: >
+        Returns the XML sitemap for European country, region, and city forecast
+        pages.
+      responses:
+        "200":
+          description: Europe sitemap XML document
+          content:
+            application/xml:
+              schema:
+                type: string
+  /{pagePath}:
+    get:
+      operationId: getForecastPage
+      summary: Get a public country, state, or city forecast page
+      description: >
+        Fetches a public Mushroom Forecast HTML page (including embedded JSON-LD
+        Dataset metadata and daily index summary). Use getGlobalSitemap or
+        getEuropeSitemap first to discover canonical paths.
+      parameters:
+        - name: pagePath
+          in: path
+          required: true
+          description: >
+            Relative page path without leading slash (e.g. "us/oregon/portland/"
+            or "eu/de/bayern/").
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Public forecast HTML page
+          content:
+            text/html:
+              schema:
+                type: string
+        "404":
+          description: Forecast page path does not exist
+        "503":
+          description: Daily snapshot is currently generating; retry shortly

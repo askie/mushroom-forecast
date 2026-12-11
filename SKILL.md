@@ -1,8 +1,21 @@
 ---
 name: mushroom-forecast
-version: 1.0.0
+display_name: "蘑菇地图（出菇预报与手机联动）"
+display_name_en: "Mushroom Forecast"
+version: "1.0.0"
+author: "Mushroom Forecast"
 description: "Mushroom Forecast（蘑菇地图）统一 Agent 技能：支持公开网页端地区/城市出菇指数查询，以及通过局域网或 VPN（如 Tailscale）控制用户手机上的蘑菇地图 APP 进行林块规划、地图定位、热区查看、收藏与导航。适用于采蘑菇时间与地点规划、出菇预报查询及手机端联动操作。"
+description_zh: "查询全球 51 个国家及中国各省市每日野生菌出菇指数，并支持通过局域网或 Tailscale 联动控制手机上的蘑菇地图 APP 进行林块筛选、地图定位、收藏与导航。"
+description_en: "Query daily wild mushroom fruiting forecasts across 51 countries and control the Mushroom Forecast mobile app over LAN or Tailscale VPN for patch planning, map focus, favorites, and navigation."
 license: MIT
+examples_zh:
+  - "今天云南哪里适合采蘑菇？"
+  - "帮我查一下大理周边的出菇指数"
+  - "帮我在手机蘑菇地图上找一块今天最适合去的林地并定位过去"
+examples_en:
+  - "Check today's mushroom forecast around Portland, Oregon"
+  - "Where are the best mushroom foraging hotspots in Bavaria today?"
+  - "Find the top forest patch near me and focus it on my mobile app map"
 ---
 
 # Mushroom Forecast（蘑菇地图）Agent 技能

@@ -24,7 +24,6 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 DEFAULT_WEB_BASE = "https://mushroom-forecast.com"
-CN_WEB_BASE = "https://mogu.dhf.pub"
 DEFAULT_TIMEOUT = 20
 USER_AGENT = "mushroom-forecast-skill/1.0 (+https://github.com/askie/mushroom-forecast)"
 
@@ -53,9 +52,20 @@ def resolve_base_url(market: str, base_url: str | None) -> str:
     env_url = os.environ.get("MUSHROOM_WEB_BASE_URL", "").strip()
     if env_url:
         return normalize_base_url(env_url)
-    if market.lower() == "cn":
-        return CN_WEB_BASE
     return DEFAULT_WEB_BASE
+
+
+def normalize_market_path(market: str, path: str) -> str:
+    cleaned = (path or "/").strip()
+    if cleaned.startswith("http://") or cleaned.startswith("https://"):
+        return cleaned
+    if not cleaned.startswith("/"):
+        cleaned = "/" + cleaned
+    if market.lower() == "cn" and not cleaned.startswith("/cn/") and cleaned != "/cn":
+        if cleaned == "/":
+            return "/cn/"
+        return "/cn" + cleaned
+    return cleaned
 
 
 def build_page_url(base_url: str, path: str) -> str:
@@ -297,17 +307,21 @@ def main(argv: list[str] | None = None) -> int:
         if args.command == "llms":
             result = cmd_llms(base_url, timeout=args.timeout)
         elif args.command == "sitemap":
+            sitemap_path = args.path
+            if args.market == "cn" and sitemap_path == "/sitemap.xml":
+                sitemap_path = "/cn/sitemap.xml"
             result = cmd_sitemap(
                 base_url,
-                path=args.path,
+                path=sitemap_path,
                 query=args.query,
                 limit=max(1, min(args.limit, 200)),
                 timeout=args.timeout,
             )
         elif args.command == "page":
+            page_path = normalize_market_path(args.market, args.path)
             result = cmd_page(
                 base_url,
-                path=args.path,
+                path=page_path,
                 max_chars=max(200, min(args.max_chars, 20000)),
                 timeout=args.timeout,
             )

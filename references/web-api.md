@@ -4,8 +4,8 @@
 
 ## 站点入口
 
-- **国际站（默认）**：`https://mushroom-forecast.com`（覆盖美国、欧洲等公开市场；欧洲子入口位于 `/eu/`）
-- **中国站**：`https://mogu.dhf.pub`
+- **统一公网域名（默认）**：`https://mushroom-forecast.com`（覆盖美国 `/us/`、欧洲 `/eu/`、中国 `/cn/` 等 51 个国家和地区）
+- 使用 `--market cn` 时，脚本会自动为路径补全 `/cn/` 前缀（例如 `page /yunnan/dali/` 会自动请求 `/cn/yunnan/dali/`）。
 - 可通过环境变量 `MUSHROOM_WEB_BASE_URL` 或 `--base-url` 覆盖默认域名。
 
 ## 核心命令（`scripts/web_agent.py`）

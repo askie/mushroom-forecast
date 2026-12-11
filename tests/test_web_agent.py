@@ -43,11 +43,17 @@ class WebAgentTests(unittest.TestCase):
     def test_resolve_base_url_markets(self):
         with mock.patch.dict("os.environ", {}, clear=True):
             self.assertEqual(web_agent.resolve_base_url("global", None), "https://mushroom-forecast.com")
-            self.assertEqual(web_agent.resolve_base_url("cn", None), "https://mogu.dhf.pub")
+            self.assertEqual(web_agent.resolve_base_url("cn", None), "https://mushroom-forecast.com")
             self.assertEqual(
                 web_agent.resolve_base_url("global", "https://example.com/"),
                 "https://example.com",
             )
+
+    def test_normalize_market_path_cn(self):
+        self.assertEqual(web_agent.normalize_market_path("cn", "/"), "/cn/")
+        self.assertEqual(web_agent.normalize_market_path("cn", "/yunnan/dali/"), "/cn/yunnan/dali/")
+        self.assertEqual(web_agent.normalize_market_path("cn", "/cn/yunnan/dali/"), "/cn/yunnan/dali/")
+        self.assertEqual(web_agent.normalize_market_path("global", "/us/oregon/portland/"), "/us/oregon/portland/")
 
     def test_normalize_base_url_rejects_invalid(self):
         with self.assertRaises(web_agent.WebAgentError):
